@@ -2,10 +2,12 @@
 
 Applies to all Memora code. Goal: small, no clutter, anyone can find the file they need.
 
-> Items marked (assumed) get confirmed in step 1 of `docs/plan.md`. Once confirmed, update this file.
-
-## Tech (assumed)
+## Tech (confirmed in step 1)
 - Next.js App Router, TypeScript with `strict` on, code root is `src/`.
+- Package manager: pnpm. Run lint, typecheck and tests with `pnpm lint`, `pnpm typecheck`, `pnpm test`. Node 20.9 or newer (use Node 22 or 24).
+- Styling: Tailwind CSS. Colors and font sizes are declared once in `src/app/globals.css` (`@theme`); components use those tokens, never raw color codes.
+- Tests: Vitest (+ jsdom and Testing Library for components).
+- Language choice is remembered in `localStorage` (key `memora.language`), default Vietnamese.
 - Use only libraries already in `package.json`. To add a new library: stop, explain in plain Vietnamese why it is needed, and wait for the user's approval.
 
 ## Folder structure
