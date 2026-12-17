@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Memora – bản bấm thử</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+*{box-sizing:border-box}
+button,input,textarea{font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;border:2px solid #0F766E;background:#fff;color:#0F766E}
+.btn.primary{background:#0F766E;color:#fff}
+.btn.plain{border-color:#D3D9DF;color:#1F2933}
+.btn.sm{min-height:48px;padding:0 10px;font-size:16px;flex:1}
+.fld{width:100%;min-height:52px;border:2px solid #D3D9DF;border-radius:14px;padding:12px 14px;font-size:17px;color:#1F2933;background:#fff}
+.fld:focus{border-color:#0F766E;outline:none}
+.link{min-height:44px;background:none;border:none;color:#0F766E;font-size:16px;font-weight:600;cursor:pointer;padding:0;white-space:nowrap}
+.card{background:#fff;border:1px solid #E1E6EA;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:15px;font-weight:700;color:#52606D;text-transform:none}
+:focus-visible{outline:3px solid #0F766E;outline-offset:2px}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid #CFE8E3;border-top-color:#0F766E;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spin{animation:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F6F8F7;color:#1F2933;font-size:17px;line-height:1.5;display:flex;flex-direction:column">
+<div style="width:100%;max-width:520px;margin:0 auto;padding:16px 20px 40px;display:flex;flex-direction:column;gap:20px;flex:1">
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:40px;height:40px;border-radius:12px;background:#0F766E;display:flex;align-items:center;justify-content:center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 13h6M9 17h6"/></svg>
+</div>
+<span style="font-size:21px;font-weight:700">Memora</span>
+</div>
+<div role="group" aria-label="Ngôn ngữ / Language" style="display:flex;background:#fff;border:2px solid #D3D9DF;border-radius:14px;padding:3px;gap:3px">
+<button aria-pressed="{{viOn}}" onClick="{{setVi}}" style="{{viStyle}}">VI</button>
+<button aria-pressed="{{enOn}}" onClick="{{setEn}}" style="{{enStyle}}">EN</button>
+</div>
+</div>
+
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px;margin-top:12px">
+<div>
+<h1 style="margin:0 0 8px;font-size:30px;line-height:1.25;font-weight:700">{{t.loginTitle}}</h1>
+<p style="margin:0;color:#52606D">{{t.loginSub}}</p>
+</div>
+<button class="btn plain" onClick="{{goLib}}" style="background:#fff">
+<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+{{t.google}}
+</button>
+<div style="display:flex;align-items:center;gap:12px;color:#52606D;font-size:15px"><div style="flex:1;height:1px;background:#D3D9DF"></div>{{t.or}}<div style="flex:1;height:1px;background:#D3D9DF"></div></div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="em" style="font-weight:600">{{t.email}}</label>
+<input id="em" class="fld" type="email" placeholder="ban@email.com">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="pw" style="font-weight:600">{{t.password}}</label>
+<input id="pw" class="fld" type="password" placeholder="••••••••">
+</div>
+<button class="btn primary" onClick="{{goLib}}">{{t.login}}</button>
+<p style="margin:0;font-size:15px;color:#52606D;text-align:center">{{t.privacy}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isLibrary}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<div>
+<h1 style="margin:0 0 2px;font-size:30px;line-height:1.25;font-weight:700">{{t.libTitle}}</h1>
+<p style="margin:0;color:#52606D">{{countLabel}}</p>
+</div>
+<button class="link" onClick="{{goLogin}}">{{t.logout}}</button>
+</div>
+<button onClick="{{goSearch}}" style="display:flex;align-items:center;gap:10px;min-height:52px;width:100%;text-align:left;background:#fff;border:2px solid #D3D9DF;border-radius:14px;padding:0 14px;font-size:17px;color:#52606D;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg>{{t.searchPh}}</button>
+<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+<sc-for list="{{catChips}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{cards}}" as="n" hint-placeholder-count="3">
+<button onClick="{{n.open}}" style="{{cardBtn}}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+<span style="{{n.srcStyle}}">{{n.src}}</span>
+<span style="font-size:14px;color:#52606D">{{n.date}}</span>
+</div>
+<div style="font-size:18px;font-weight:700;line-height:1.35">{{n.title}}</div>
+<div style="font-size:16px;color:#3E4C59;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{n.summary}}</div>
+<div style="font-size:14px;color:#0F766E;font-weight:600">{{n.cat}} · {{n.tagsLine}}</div>
+</button>
+</sc-for>
+<sc-if value="{{noCards}}" hint-placeholder-val="{{ false }}"><p style="margin:20px 0;text-align:center;color:#52606D">{{t.empty}}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h1 style="margin:0 0 6px;font-size:30px;line-height:1.25;font-weight:700">{{t.searchTitle}}</h1>
+<p style="margin:0;color:#52606D">{{t.searchHelp}}</p>
+</div>
+<label for="q" style="position:absolute;left:-9999px">{{t.searchTitle}}</label>
+<input id="q" class="fld" type="text" placeholder="{{t.searchPh}}" value="{{q}}" onChange="{{onQ}}">
+<sc-if value="{{noQuery}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lbl">{{t.try}}</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{examples}}" as="e" hint-placeholder-count="3"><button onClick="{{e.pick}}" style="{{chipOff}}">{{e.label}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasAnswer}}" hint-placeholder-val="{{ false }}">
+<div style="background:#E6F4F1;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:700;color:#0B5E57">{{t.ans}} · {{t.ansHelp}}</span>
+<div style="font-size:17px;line-height:1.5">{{answerText}}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font-size:15px;color:#0B5E57;font-weight:600">{{t.sources}}:</span>
+<sc-for list="{{sources}}" as="s" hint-placeholder-count="2"><button onClick="{{s.open}}" style="min-height:44px;padding:0 12px;border-radius:12px;border:2px solid #0F766E;background:#fff;color:#0F766E;font-size:15px;font-weight:600;cursor:pointer">{{s.title}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasResults}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{t.results}} ({{resultCount}})</span></sc-if>
+<sc-for list="{{resultCards}}" as="n" hint-placeholder-count="2">
+<button onClick="{{n.open}}" style="{{cardBtn}}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%">
+<span style="{{n.srcStyle}}">{{n.src}}</span>
+<span style="font-size:14px;color:#52606D">{{n.date}}</span>
+</div>
+<div style="font-size:18px;font-weight:700;line-height:1.35">{{n.title}}</div>
+<div style="font-size:16px;color:#3E4C59;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{n.summary}}</div>
+</button>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><p style="margin:12px 0;text-align:center;color:#52606D">{{t.noRes}}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<button class="link" onClick="{{backFromDetail}}" style="align-self:flex-start;display:flex;align-items:center;gap:6px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{{t.backList}}</button>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="{{d.srcStyle}}">{{d.src}}</span>
+<span style="font-size:15px;color:#52606D">{{d.date}}</span>
+</div>
+<h1 style="margin:0;font-size:28px;line-height:1.3;font-weight:700">{{d.title}}</h1>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<span style="background:#0F766E;color:#fff;border-radius:10px;padding:4px 12px;font-size:15px;font-weight:600">{{d.cat}}</span>
+<sc-for list="{{d.tags}}" as="g" hint-placeholder-count="3"><span style="background:#E5E7EB;color:#374151;border-radius:10px;padding:4px 12px;font-size:15px;font-weight:600">#{{g.label}}</span></sc-for>
+</div>
+<div class="card"><span class="lbl">{{t.dSummary}}</span><div style="font-size:18px;line-height:1.55">{{d.summary}}</div></div>
+<div class="card"><span class="lbl">{{t.dPoints}}</span>
+<sc-for list="{{d.points}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:#0F766E;margin-top:11px"></span><div style="font-size:17px">{{p.label}}</div></div>
+</sc-for>
+</div>
+<sc-if value="{{d.hasInfo}}" hint-placeholder-val="{{ false }}">
+<div class="card"><span class="lbl">{{t.dInfo}}</span>
+<sc-for list="{{d.info}}" as="i" hint-placeholder-count="1"><div style="font-size:17px">{{i.label}}</div></sc-for>
+</div>
+</sc-if>
+<button onClick="{{toggleOrig}}" class="btn plain" aria-expanded="{{showOrig}}">{{origBtn}}</button>
+<sc-if value="{{showOrig}}" hint-placeholder-val="{{ false }}"><div style="background:#fff;border:1px dashed #9AA5B1;border-radius:14px;padding:14px;font-size:16px;color:#3E4C59;white-space:pre-line">{{d.orig}}</div></sc-if>
+<sc-if value="{{notConfirmDel}}" hint-placeholder-val="{{ true }}"><button class="btn plain" onClick="{{askDel}}" style="color:#B42318">{{t.del}}</button></sc-if>
+<sc-if value="{{confirmDel}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background:#FEF3F2;border:2px solid #F3C1BB;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="font-weight:600;color:#B42318">{{t.delAsk}}</div>
+<div style="display:flex;gap:8px"><button class="btn sm plain" onClick="{{noDel}}">{{t.delNo}}</button><button class="btn sm" onClick="{{doDel}}" style="background:#B42318;border-color:#B42318;color:#fff">{{t.delYes}}</button></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isAdd}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div>
+<h1 style="margin:0 0 6px;font-size:30px;line-height:1.25;font-weight:700">{{t.addTitle}}</h1>
+<p style="margin:0;color:#52606D">{{t.addSub}}</p>
+</div>
+<div class="card">
+<label for="chat" style="font-weight:700">{{t.step1}}</label>
+<textarea id="chat" class="fld" rows="8" placeholder="{{t.chatPh}}" value="{{chat}}" onChange="{{onChat}}" style="resize:vertical;line-height:1.5"></textarea>
+<button class="link" onClick="{{useSample}}" style="align-self:flex-start">{{t.sample}}</button>
+<label for="lk" style="font-weight:700">{{t.linkLabel}}</label>
+<input id="lk" class="fld" type="url" placeholder="https://" value="{{link}}" onChange="{{onLink}}">
+</div>
+<button class="btn primary" onClick="{{extract}}" style="{{extractStyle}}">{{t.summarize}}</button>
+<p style="margin:0;font-size:15px;color:#52606D;text-align:center">{{t.privacy}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:90px 0;text-align:center">
+<div class="spin"></div>
+<div style="font-size:22px;font-weight:700">{{t.reading}}</div>
+<div style="color:#52606D">{{t.readingSub}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div>
+<h1 style="margin:0 0 6px;font-size:28px;line-height:1.25;font-weight:700">{{t.reviewTitle}}</h1>
+<p style="margin:0;color:#52606D">{{t.reviewSub}}</p>
+</div>
+
+<sc-for list="{{items}}" as="item" hint-placeholder-count="3">
+<div style="{{item.cardStyle}}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<span style="{{item.chipStyle}}">{{item.kindLabel}}</span>
+<sc-if value="{{item.isOk}}" hint-placeholder-val="{{ false }}"><span style="color:#0B5E57;font-size:15px;font-weight:700">{{t.approved}}</span></sc-if>
+</div>
+
+<sc-if value="{{item.isShown}}" hint-placeholder-val="{{ true }}">
+<div style="{{item.textStyle}}">{{item.title}}</div>
+<div style="display:flex;gap:8px;margin-top:4px">
+<button class="btn sm" onClick="{{item.onApprove}}" style="{{item.approveStyle}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{t.approve}}</button>
+<button class="btn sm plain" onClick="{{item.onEdit}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>{{t.edit}}</button>
+<button class="btn sm plain" onClick="{{item.onRemove}}" style="color:#B42318">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>{{t.remove}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{item.isEditing}}" hint-placeholder-val="{{ false }}">
+<textarea class="fld" rows="3" aria-label="{{t.edit}}" value="{{item.title}}" onChange="{{item.onTitle}}" style="line-height:1.5"></textarea>
+<div style="display:flex;gap:8px">
+<button class="btn sm primary" onClick="{{item.onDone}}">{{t.done}}</button>
+<button class="btn sm plain" onClick="{{item.onRemove}}" style="color:#B42318">{{t.remove}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{item.isRemoved}}" hint-placeholder-val="{{ false }}">
+<div style="color:#52606D;text-decoration:line-through">{{item.title}}</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<span style="font-weight:600;color:#B42318">{{t.removed}}</span>
+<button class="btn sm plain" onClick="{{item.onUndo}}" style="flex:none;min-width:120px">{{t.undo}}</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+
+<div class="card">
+<span style="font-weight:700">{{t.catTitle}}</span>
+<span style="font-size:15px;color:#52606D">{{t.catHelp}}</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{reviewCats}}" as="c" hint-placeholder-count="6"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="{{c.style}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+
+<button class="btn primary" onClick="{{saveNote}}" style="{{saveStyle}}">{{t.saveBtn}}</button>
+<button class="btn plain" onClick="{{goAdd}}">{{t.back}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSaved}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:60px 0 0">
+<div style="width:84px;height:84px;border-radius:50%;background:#E6F4F1;display:flex;align-items:center;justify-content:center">
+<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</div>
+<h1 style="margin:0;font-size:28px;line-height:1.25;font-weight:700">{{t.savedTitle}}</h1>
+<p style="margin:0;color:#52606D;max-width:360px">{{t.savedSub}}</p>
+<div style="width:100%;display:flex;flex-direction:column;gap:12px;margin-top:12px">
+<button class="btn primary" onClick="{{seeNew}}">{{t.seeNote}}</button>
+<button class="btn plain" onClick="{{again}}">{{t.again}}</button>
+<button class="btn plain" onClick="{{goLib}}">{{t.backLib}}</button>
+</div>
+</div>
+</sc-if>
+
+</div>
+<sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Menu" style="position:sticky;bottom:0;background:#fff;border-top:1px solid #E1E6EA">
+<div style="max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px 8px 8px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="3">
+<button onClick="{{n.go}}" aria-current="{{n.current}}" style="{{n.style}}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"/></svg>
+<span>{{n.label}}</span>
+</button>
+</sc-for>
+</div>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'vi', screen: 'login', from: 'library', notes: this.seed(), filterCat: '', q: '', openId: '', showOrig: false, confirmDel: false, chat: '', link: '', items: [], cat: 'study', lastId: '' };
+  }
+  pad(n) { return n < 10 ? '0' + n : '' + n; }
+  iso(d) { return d.getFullYear() + '-' + this.pad(d.getMonth() + 1) + '-' + this.pad(d.getDate()); }
+  parse(s) { return new Date(s + 'T12:00:00'); }
+  addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  fmtShort(s, lang) {
+    const d = this.parse(s);
+    return lang === 'vi'
+      ? new Intl.DateTimeFormat('vi-VN', { day: 'numeric', month: 'numeric' }).format(d)
+      : new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(d);
+  }
+  norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }
+  dict() {
+    return {
+      vi: {
+        loginTitle: 'Chào mừng bạn đến Memora', loginSub: 'Lưu lại thông tin hay bạn gặp trên web, Zalo, Facebook… AI tóm tắt và sắp xếp giúp bạn. Cần là tìm ra ngay.',
+        google: 'Đăng nhập bằng Google', or: 'hoặc dùng email', email: 'Email', password: 'Mật khẩu', login: 'Đăng nhập',
+        privacy: 'Nội dung bạn dán sẽ được gửi cho Claude (AI) để đọc. Bạn có thể xoá bất cứ lúc nào.',
+        libTitle: 'Ghi chú của tôi', searchPh: 'Tìm trong ghi chú…', all: 'Tất cả', today: 'Hôm nay', yesterday: 'Hôm qua', empty: 'Chưa có ghi chú nào ở mục này.', logout: 'Đăng xuất',
+        addTitle: 'Thêm ghi chú', addSub: 'Dán thông tin hay bạn vừa thấy trên web, Zalo, Facebook…', step1: 'Dán nội dung', chatPh: 'Bài viết, tin nhắn, email, ghi chú cuộc gọi…', sample: 'Dùng nội dung mẫu',
+        linkLabel: 'Link nguồn (không bắt buộc)', summarize: 'Nhờ AI tóm tắt',
+        reading: 'AI đang đọc và tóm tắt…', readingSub: 'Chờ một chút, chưa có gì được lưu.',
+        reviewTitle: 'Xem lại trước khi lưu', reviewSub: 'Bấm Duyệt nếu đúng, Sửa nếu cần chỉnh, Bỏ nếu không cần. Chỉ mục được giữ mới được lưu.',
+        catTitle: 'Phân loại', catHelp: 'AI đã chọn sẵn. Bạn bấm để đổi.',
+        approve: 'Duyệt', approved: 'Đã duyệt', edit: 'Sửa', remove: 'Bỏ', done: 'Xong', removed: 'Đã bỏ', undo: 'Hoàn tác', back: 'Quay lại', saveBtn: 'Lưu ghi chú',
+        kinds: { title: 'Tiêu đề', summary: 'Tóm tắt', point: 'Ý chính', info: 'Thông tin', tags: 'Thẻ (cách nhau bằng dấu phẩy)' },
+        savedTitle: 'Đã lưu ghi chú', savedSub: 'Ghi chú đã nằm trong danh sách. Bạn có thể tìm lại bất cứ lúc nào.', seeNote: 'Xem ghi chú', again: 'Thêm ghi chú khác', backLib: 'Về danh sách',
+        backList: 'Ghi chú', dSummary: 'Tóm tắt', dPoints: 'Ý chính', dInfo: 'Thông tin khác', showOrig: 'Xem nội dung gốc', hideOrig: 'Ẩn nội dung gốc',
+        del: 'Xoá ghi chú', delAsk: 'Xoá ghi chú này? Không thể khôi phục.', delYes: 'Xoá', delNo: 'Giữ lại',
+        searchTitle: 'Tìm kiếm', searchHelp: 'Hỏi bằng lời thường, ví dụ “quán cà phê yên tĩnh ở quận 3”.', try: 'Thử:', ans: 'AI trả lời', ansHelp: 'dựa trên ghi chú của bạn', sources: 'Nguồn', results: 'Ghi chú liên quan', noRes: 'Không tìm thấy ghi chú nào khớp. Thử từ khác nhé.',
+        examples: ['lãi suất tiết kiệm', 'quán cà phê', 'visa Nhật'],
+        nLib: 'Ghi chú', nAdd: 'Thêm', nSearch: 'Tìm', untitled: 'Ghi chú không tên',
+        src: { zalo: 'Zalo', fb: 'Facebook', web: 'Web', mail: 'Email', video: 'Video', paste: 'Dán tay' },
+        cats: { work: 'Công việc', study: 'Học tập', money: 'Tài chính', health: 'Sức khoẻ', shop: 'Mua sắm', travel: 'Ăn uống & Du lịch' }
+      },
+      en: {
+        loginTitle: 'Welcome to Memora', loginSub: 'Save the useful things you come across on the web, Zalo, Facebook… AI summarizes and sorts them. Find them again in seconds.',
+        google: 'Sign in with Google', or: 'or use email', email: 'Email', password: 'Password', login: 'Sign in',
+        privacy: 'What you paste is sent to Claude (AI) to be read. You can delete it any time.',
+        libTitle: 'My notes', searchPh: 'Search your notes…', all: 'All', today: 'Today', yesterday: 'Yesterday', empty: 'No notes in this category yet.', logout: 'Sign out',
+        addTitle: 'Add a note', addSub: 'Paste something useful you just saw on the web, Zalo, Facebook…', step1: 'Paste the content', chatPh: 'A post, message, email, call notes…', sample: 'Use sample content',
+        linkLabel: 'Source link (optional)', summarize: 'Ask AI to summarize',
+        reading: 'AI is reading and summarizing…', readingSub: 'One moment. Nothing is saved yet.',
+        reviewTitle: 'Check before saving', reviewSub: 'Tap Approve if right, Edit to fix, Remove if not needed. Only the items you keep are saved.',
+        catTitle: 'Category', catHelp: 'AI picked one. Tap to change.',
+        approve: 'Approve', approved: 'Approved', edit: 'Edit', remove: 'Remove', done: 'Done', removed: 'Removed', undo: 'Undo', back: 'Back', saveBtn: 'Save note',
+        kinds: { title: 'Title', summary: 'Summary', point: 'Key point', info: 'Info', tags: 'Tags (comma separated)' },
+        savedTitle: 'Note saved', savedSub: 'It is now in your list. You can find it any time.', seeNote: 'View note', again: 'Add another note', backLib: 'Back to list',
+        backList: 'Notes', dSummary: 'Summary', dPoints: 'Key points', dInfo: 'Other info', showOrig: 'View original text', hideOrig: 'Hide original text',
+        del: 'Delete note', delAsk: 'Delete this note? This cannot be undone.', delYes: 'Delete', delNo: 'Keep it',
+        searchTitle: 'Search', searchHelp: 'Ask in plain words, like “a quiet coffee shop in District 3”.', try: 'Try:', ans: 'AI answer', ansHelp: 'based on your notes', sources: 'Sources', results: 'Related notes', noRes: 'No matching notes. Try other words.',
+        examples: ['savings interest', 'coffee shop', 'Japan visa'],
+        nLib: 'Notes', nAdd: 'Add', nSearch: 'Search', untitled: 'Untitled note',
+        src: { zalo: 'Zalo', fb: 'Facebook', web: 'Web', mail: 'Email', video: 'Video', paste: 'Pasted' },
+        cats: { work: 'Work', study: 'Study', money: 'Money', health: 'Health', shop: 'Shopping', travel: 'Food & Travel' }
+      }
+    };
+  }
+  seed() {
+    const d = (n) => this.iso(this.addDays(new Date(), -n));
+    return [
+      { id: 's1', title: 'Lãi suất tiết kiệm online 12 tháng tăng lên 5,2%', summary: 'Một ngân hàng nâng lãi suất gửi online kỳ hạn 12 tháng lên 5,2%/năm từ giữa tháng 12. Gửi qua app được cộng thêm 0,1%.', points: ['Lãi suất 12 tháng: 5,2%/năm, áp dụng từ 15/12', 'Gửi online được cộng thêm 0,1%', 'Tối thiểu 1 triệu đồng; rút trước hạn tính lãi không kỳ hạn'], info: ['Link: https://example.com/lai-suat-tiet-kiem'], category: 'money', tags: ['lãi suất', 'tiết kiệm', 'ngân hàng'], source: 'web', date: d(0), orig: 'Từ ngày 15/12, lãi suất tiết kiệm online kỳ hạn 12 tháng tăng lên 5,2%/năm. Khách hàng gửi qua ứng dụng được cộng thêm 0,1%. Số tiền gửi tối thiểu 1 triệu đồng. Rút trước hạn được tính lãi không kỳ hạn.' },
+      { id: 's2', title: 'Quán cà phê yên tĩnh, có ổ điện ở quận 3', summary: 'Bạn Hà giới thiệu quán “Góc Nhỏ” ở quận 3: yên tĩnh, wifi mạnh, nhiều ổ điện, hợp làm việc buổi sáng.', points: ['Địa chỉ: 25 Võ Văn Tần, quận 3', 'Mở cửa 7:00–22:00', 'Nên đến trước 9:00 để có chỗ gần cửa sổ'], info: ['Người giới thiệu: Hà'], category: 'travel', tags: ['cà phê', 'làm việc', 'quận 3'], source: 'zalo', date: d(1), orig: 'Hà: Chị ơi quán Góc Nhỏ ở 25 Võ Văn Tần q3 yên tĩnh lắm, wifi mạnh, nhiều ổ điện. Mở 7h-22h. Đi sáng sớm trước 9h có chỗ gần cửa sổ nha.' },
+      { id: 's3', title: 'Hồ sơ xin visa Nhật tự túc: cần chuẩn bị gì', summary: 'Bài chia sẻ liệt kê giấy tờ cần có khi tự nộp hồ sơ visa du lịch Nhật và các lỗi hay gặp.', points: ['Hộ chiếu còn hạn trên 6 tháng', 'Sao kê ngân hàng 3 tháng gần nhất', 'Lịch trình chi tiết từng ngày', 'Ảnh 4,5×4,5 cm nền trắng'], info: ['Nguồn: Facebook · Nhóm Du lịch Nhật'], category: 'travel', tags: ['visa', 'nhật bản', 'du lịch'], source: 'fb', date: d(3), orig: 'Kinh nghiệm xin visa Nhật tự túc: hộ chiếu còn hạn trên 6 tháng, sao kê 3 tháng gần nhất, lịch trình từng ngày, ảnh 4,5x4,5 nền trắng. Lỗi hay gặp: lịch trình không khớp ngày bay.' },
+      { id: 's4', title: 'Bài tập giãn vai gáy 10 phút cho dân văn phòng', summary: 'Video hướng dẫn 6 động tác giãn vai gáy ngay tại bàn làm việc, mỗi động tác giữ 30 giây.', points: ['Xoay vai 10 lần mỗi chiều', 'Nghiêng đầu, giữ 30 giây mỗi bên', 'Nên làm sau mỗi 2 giờ ngồi'], info: ['Link: https://example.com/video-gian-co'], category: 'health', tags: ['giãn cơ', 'vai gáy', 'văn phòng'], source: 'video', date: d(5), orig: 'Video: 6 động tác giãn vai gáy tại bàn làm việc. Xoay vai, nghiêng đầu, kéo giãn cổ tay... mỗi động tác giữ 30 giây, làm sau mỗi 2 giờ ngồi.' },
+      { id: 's5', title: 'Chương trình sale 12.12 và mã giảm giá', summary: 'Email từ một sàn thương mại điện tử: giảm đến 50% ngày 12.12, có mã freeship cho đơn từ 150.000đ.', points: ['Mã FREESHIP: đơn từ 150.000đ', 'Khung giờ vàng: 0h, 12h, 20h', 'Mã hết hạn 23:59 ngày 12.12'], info: [], category: 'shop', tags: ['sale', 'mã giảm giá'], source: 'mail', date: d(9), orig: 'Sale 12.12 giảm đến 50%. Nhập FREESHIP cho đơn từ 150.000đ. Khung giờ vàng 0h, 12h, 20h. Mã hết hạn 23:59 ngày 12.12.' },
+      { id: 's6', title: 'Họp với anh Minh (An Phát) về báo giá', summary: 'Anh Minh bên An Phát hẹn họp lúc 14h thứ 6 tuần sau ở văn phòng quận 3 và cần nhận báo giá trước thứ 4.', points: ['Họp 14:00 thứ 6 tuần sau, văn phòng quận 3', 'Gửi báo giá trước thứ 4', 'SĐT anh Minh: 0903 123 456'], info: ['Người liên quan: Minh – Công ty An Phát'], category: 'work', tags: ['an phát', 'báo giá', 'họp'], source: 'zalo', date: d(12), orig: 'Minh (An Phát): Chào em, thứ 6 tuần sau mình họp lúc 14h ở văn phòng quận 3 nhé.\nMinh: Em gửi anh báo giá trước thứ 4 giúp anh. SĐT anh 0903 123 456.' }
+    ];
+  }
+  sampleText() {
+    return '5 cách luyện nghe tiếng Anh mỗi ngày chỉ 20 phút:\n1) Nghe podcast 6 Minute English (BBC) và đọc transcript\n2) Shadowing: nghe câu nào nhại lại câu đó\n3) Xem phim có phụ đề tiếng Anh, tắt dần phụ đề\n4) Ghi từ mới vào Anki, ôn mỗi tối\n5) Nghe lại bài cũ sau 3 ngày\nNguồn: page English Daily';
+  }
+  buildItems(link) {
+    return [
+      { id: 1, kind: 'title', title: '5 cách luyện nghe tiếng Anh mỗi ngày 20 phút', status: 'pending', editing: false },
+      { id: 2, kind: 'summary', title: 'Bài chia sẻ 5 cách luyện nghe tiếng Anh chỉ cần 20 phút mỗi ngày, từ nghe podcast đến nhại lại câu (shadowing) và ôn từ mới.', status: 'pending', editing: false },
+      { id: 3, kind: 'point', title: 'Nghe podcast 6 Minute English (BBC), đọc kèm transcript', status: 'pending', editing: false },
+      { id: 4, kind: 'point', title: 'Shadowing: nghe câu nào nhại lại câu đó', status: 'pending', editing: false },
+      { id: 5, kind: 'point', title: 'Xem phim phụ đề tiếng Anh, tắt dần phụ đề', status: 'pending', editing: false },
+      { id: 6, kind: 'point', title: 'Ghi từ mới vào Anki và nghe lại bài cũ sau 3 ngày', status: 'pending', editing: false },
+      { id: 7, kind: 'info', title: link ? 'Link: ' + link : 'Nguồn: Facebook · English Daily', status: 'pending', editing: false },
+      { id: 8, kind: 'tags', title: 'tiếng anh, luyện nghe, học tập', status: 'pending', editing: false }
+    ];
+  }
+  upd(id, patch) { this.setState({ items: this.state.items.map((it) => it.id === id ? Object.assign({}, it, patch) : it) }); }
+  renderVals() {
+    const s = this.state, L = s.lang, t = this.dict()[L];
+    const todayISO = this.iso(new Date()), yestISO = this.iso(this.addDays(new Date(), -1));
+    const seg = (on) => 'min-width:52px;min-height:44px;border:none;border-radius:11px;font-size:16px;font-weight:700;cursor:pointer;' + (on ? 'background:#0F766E;color:#fff' : 'background:#fff;color:#1F2933');
+    const chip = (on) => 'flex:none;min-height:44px;padding:0 16px;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap;' + (on ? 'background:#0F766E;color:#fff;border:2px solid #0F766E' : 'background:#fff;color:#1F2933;border:2px solid #D3D9DF');
+    const catKeys = ['work', 'study', 'money', 'health', 'shop', 'travel'];
+    const dateLabel = (iso) => iso === todayISO ? t.today : iso === yestISO ? t.yesterday : this.fmtShort(iso, L);
+    const openNote = (n, from) => () => this.setState({ screen: 'detail', openId: n.id, showOrig: false, confirmDel: false, from });
+    const srcColors = { zalo: ['#DBEAFE', '#1E40AF'], fb: ['#EDE9FE', '#5B21B6'], web: ['#DCFCE7', '#166534'], mail: ['#FEF3C7', '#8A4B08'], video: ['#FEE2E2', '#991B1B'], paste: ['#E5E7EB', '#374151'] };
+    const srcStyle = (k) => 'background:' + srcColors[k][0] + ';color:' + srcColors[k][1] + ';border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700';
+    const cardOf = (n, from) => ({ srcStyle: srcStyle(n.source), title: n.title, summary: n.summary, src: t.src[n.source], date: dateLabel(n.date), cat: t.cats[n.category], tagsLine: n.tags.map((x) => '#' + x).join(' '), open: openNote(n, from) });
+    const notes = s.notes;
+    const list = notes.filter((n) => !s.filterCat || n.category === s.filterCat);
+    const cards = list.map((n) => cardOf(n, 'library'));
+    const catChips = [{ label: t.all + ' (' + notes.length + ')', key: '' }].concat(catKeys.map((k) => ({ label: t.cats[k] + ' (' + notes.filter((n) => n.category === k).length + ')', key: k })))
+      .map((c) => ({ label: c.label, on: s.filterCat === c.key, style: chip(s.filterCat === c.key), pick: () => this.setState({ filterCat: c.key }) }));
+    // search
+    const stop = { la: 1, gi: 1, o: 1, dau: 1, the: 1, nao: 1, cua: 1, toi: 1, co: 1, khong: 1, nhu: 1, va: 1, cho: 1, minh: 1, de: 1, hay: 1, ve: 1, mot: 1, cac: 1, bai: 1, ghi: 1, chu: 1, note: 1, tim: 1, lai: 1, sao: 1, khi: 1, is: 1, what: 1, of: 1, an: 1, to: 1, in: 1, my: 1, how: 1, about: 1, for: 1, the_: 1 };
+    const toks = this.norm(s.q).split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !stop[w]);
+    let results = [];
+    if (toks.length) {
+      results = notes.map((n) => {
+        const hay = this.norm([n.title, n.summary, n.points.join(' '), n.tags.join(' '), t.cats[n.category], n.orig, n.info.join(' ')].join(' '));
+        return { n, sc: toks.reduce((a, w) => a + (hay.indexOf(w) >= 0 ? 1 : 0), 0) };
+      }).filter((x) => x.sc > 0).sort((a, b) => b.sc - a.sc);
+    }
+    const top = results.length ? results[0].n : null;
+    const hasQuery = toks.length > 0;
+    // detail
+    const dn = notes.filter((n) => n.id === s.openId)[0] || notes[0];
+    const d = dn ? { title: dn.title, summary: dn.summary, src: t.src[dn.source], srcStyle: srcStyle(dn.source), date: dateLabel(dn.date), cat: t.cats[dn.category], orig: dn.orig,
+      tags: dn.tags.map((x) => ({ label: x })), points: dn.points.map((x) => ({ label: x })), info: dn.info.map((x) => ({ label: x })), hasInfo: dn.info.length > 0 } : { tags: [], points: [], info: [] };
+    // review
+    const colors = { title: ['#E6F4F1', '#0B5E57'], summary: ['#E6F4F1', '#0B5E57'], point: ['#DBEAFE', '#1E40AF'], info: ['#EDE9FE', '#5B21B6'], tags: ['#E5E7EB', '#374151'] };
+    const keptN = s.items.filter((it) => it.status !== 'removed').length;
+    const items = s.items.map((it) => {
+      const c = colors[it.kind], ok = it.status === 'ok', rm = it.status === 'removed';
+      return {
+        id: it.id, title: it.title, kindLabel: t.kinds[it.kind],
+        textStyle: it.kind === 'title' ? 'font-size:19px;font-weight:700;line-height:1.4' : 'font-size:17px;line-height:1.5',
+        chipStyle: 'background:' + c[0] + ';color:' + c[1] + ';border-radius:10px;padding:3px 12px;font-size:15px;font-weight:700',
+        cardStyle: 'background:' + (rm ? '#F1F3F4' : '#fff') + ';border:2px solid ' + (ok ? '#0F766E' : '#E1E6EA') + ';border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px',
+        approveStyle: ok ? 'background:#0F766E;color:#fff' : '',
+        isOk: ok, isRemoved: rm, isEditing: it.editing, isShown: !it.editing && !rm,
+        onApprove: () => this.upd(it.id, { status: 'ok', editing: false }),
+        onEdit: () => this.upd(it.id, { editing: true }),
+        onRemove: () => this.upd(it.id, { status: 'removed', editing: false }),
+        onUndo: () => this.upd(it.id, { status: 'pending' }),
+        onTitle: (e) => this.upd(it.id, { title: e.target.value }),
+        onDone: () => this.upd(it.id, { editing: false, status: 'ok' })
+      };
+    });
+    const cur = (s.screen === 'library' || s.screen === 'detail') ? 'library' : s.screen === 'search' ? 'search' : 'add';
+    const icons = { library: 'M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13h6M9 17h6', add: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v8M8 12h8', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' };
+    const labels = { library: t.nLib, add: t.nAdd, search: t.nSearch };
+    const nav = ['library', 'add', 'search'].map((k) => ({
+      label: labels[k], d: icons[k], current: k === cur ? 'page' : 'false',
+      go: () => this.setState({ screen: k, from: 'library' }),
+      style: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border:none;background:none;cursor:pointer;font-size:14px;font-weight:600;color:' + (k === cur ? '#0F766E' : '#52606D')
+    }));
+    return {
+      t, viOn: L === 'vi', enOn: L === 'en', viStyle: seg(L === 'vi'), enStyle: seg(L === 'en'),
+      setVi: () => this.setState({ lang: 'vi' }), setEn: () => this.setState({ lang: 'en' }),
+      isLogin: s.screen === 'login', isLibrary: s.screen === 'library', isSearch: s.screen === 'search', isDetail: s.screen === 'detail',
+      isAdd: s.screen === 'add', isLoading: s.screen === 'loading', isReview: s.screen === 'review', isSaved: s.screen === 'saved',
+      showNav: ['library', 'add', 'search', 'saved'].indexOf(s.screen) >= 0, nav,
+      goLib: () => this.setState({ screen: 'library' }), goLogin: () => this.setState({ screen: 'login' }),
+      goSearch: () => this.setState({ screen: 'search', from: 'library' }), goAdd: () => this.setState({ screen: 'add' }),
+      // library
+      countLabel: L === 'vi' ? notes.length + ' ghi chú' : notes.length + (notes.length === 1 ? ' note' : ' notes'),
+      catChips, cards, noCards: cards.length === 0,
+      cardBtn: 'display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;background:#fff;border:1px solid #E1E6EA;border-radius:18px;padding:16px;cursor:pointer;color:#1F2933',
+      // search
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), noQuery: !hasQuery, chipOff: chip(false),
+      examples: t.examples.map((x) => ({ label: x, pick: () => this.setState({ q: x }) })),
+      hasAnswer: !!top, answerText: top ? (L === 'vi' ? 'Theo ghi chú “' + top.title + '”: ' : 'According to “' + top.title + '”: ') + top.summary : '',
+      sources: results.slice(0, 3).map((r) => ({ title: r.n.title, open: openNote(r.n, 'search') })),
+      hasResults: results.length > 0, resultCount: results.length, resultCards: results.map((r) => cardOf(r.n, 'search')), noResults: hasQuery && results.length === 0,
+      // detail
+      d, showOrig: s.showOrig, origBtn: s.showOrig ? t.hideOrig : t.showOrig, toggleOrig: () => this.setState({ showOrig: !s.showOrig }),
+      backFromDetail: () => this.setState({ screen: s.from === 'search' ? 'search' : 'library' }),
+      confirmDel: s.confirmDel, notConfirmDel: !s.confirmDel, askDel: () => this.setState({ confirmDel: true }), noDel: () => this.setState({ confirmDel: false }),
+      doDel: () => this.setState({ notes: this.state.notes.filter((n) => n.id !== this.state.openId), screen: 'library', confirmDel: false }),
+      // add
+      chat: s.chat, onChat: (e) => this.setState({ chat: e.target.value }), link: s.link, onLink: (e) => this.setState({ link: e.target.value }),
+      useSample: () => this.setState({ chat: this.sampleText() }),
+      extractStyle: s.chat.trim() ? '' : 'opacity:0.45;cursor:not-allowed',
+      extract: () => {
+        if (!this.state.chat.trim()) return;
+        this.setState({ screen: 'loading' });
+        setTimeout(() => this.setState({ screen: 'review', cat: 'study', items: this.buildItems(this.state.link.trim()) }), 1500);
+      },
+      // review
+      items, reviewCats: catKeys.map((k) => ({ label: t.cats[k], on: s.cat === k, style: chip(s.cat === k), pick: () => this.setState({ cat: k }) })),
+      saveStyle: keptN ? '' : 'opacity:0.45;cursor:not-allowed',
+      saveNote: () => {
+        if (!keptN) return;
+        const keep = (it) => it.status !== 'removed';
+        const its = this.state.items;
+        const ti = its.filter((x) => x.kind === 'title' && keep(x))[0], su = its.filter((x) => x.kind === 'summary' && keep(x))[0];
+        const tg = its.filter((x) => x.kind === 'tags' && keep(x))[0];
+        const lk = this.state.link.trim();
+        const note = {
+          id: 'n' + Date.now(), title: ti ? ti.title : (su ? su.title.slice(0, 50) : t.untitled), summary: su ? su.title : '',
+          points: its.filter((x) => x.kind === 'point' && keep(x)).map((x) => x.title), info: its.filter((x) => x.kind === 'info' && keep(x)).map((x) => x.title),
+          category: this.state.cat, tags: tg ? tg.title.split(',').map((x) => x.trim()).filter(Boolean) : [], source: lk ? 'web' : 'fb', date: todayISO, orig: this.state.chat
+        };
+        this.setState({ notes: [note].concat(this.state.notes), screen: 'saved', lastId: note.id });
+      },
+      seeNew: () => this.setState({ screen: 'detail', openId: this.state.lastId, showOrig: false, confirmDel: false, from: 'library' }),
+      again: () => this.setState({ screen: 'add', chat: '', link: '', items: [] })
+    };
+  }
+}
+</script>
+</body>
+</html>
